@@ -1,0 +1,51 @@
+[project]
+name = "agent-engine-python"
+version = "0.1.0"
+description = "Cross-language plug-and-play AI Agent execution engine (API-First)"
+requires-python = ">=3.12,<3.13"
+
+# Step 1.1 核心技术栈依赖（不含 Step 2 / Step 3 增量依赖）
+dependencies = [
+    # Web 与协议
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7",
+    "httpx>=0.28",
+    "sse-starlette>=2.2",
+    # 模型统一层（Step 1.1 Embedding 与问答生成）
+    "litellm>=1.60",
+    # 文档解析与中文分词
+    "pymupdf>=1.25",
+    "jieba>=0.42",
+    # PostgreSQL 原生异步驱动、连接池与向量适配
+    "psycopg[binary,pool]>=3.2",
+    "pgvector>=0.3",
+    # Redis 异步客户端
+    "redis>=5.2",
+    # 可观测与基础工具
+    "opentelemetry-api>=1.30",
+    "opentelemetry-sdk>=1.30",
+    "opentelemetry-instrumentation-fastapi>=0.51b0",
+    "python-ulid>=3.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]

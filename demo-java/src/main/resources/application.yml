@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: demo-java
+
+agent:
+  engine:
+    base-url: http://localhost:8000
+    default-tenant-id: demo_tenant
+    connect-timeout-ms: 5000
+    read-timeout-ms: 60000
+    tool-callback-path: /agent-sdk/tools/invoke
